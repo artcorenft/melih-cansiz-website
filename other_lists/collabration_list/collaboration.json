@@ -1,0 +1,9 @@
+{
+  "section": "Collaboration",
+  "coverFolder": "collaboration_cover",
+  "totalCards": 2,
+  "releases": [
+    { "index": 0, "cover": "0.png", "title": "Fuknugget", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/4pe0J5myKalEfLGEoFrDLI?utm_source=generator&si=c28786c1053d40e1" },
+    { "index": 1, "cover": "1.png", "title": "EVLLAT! Part I", "embedType": "album", "embedUrl": "https://open.spotify.com/embed/album/6rswMOxDKspBRCKMtZrjrV?utm_source=generator&si=3f96e9ab962340ce" }
+  ]
+}

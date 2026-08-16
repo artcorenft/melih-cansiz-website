@@ -1,0 +1,26 @@
+{
+  "section": "DJ Performance",
+  "coverFolder": "dj_performance_cover",
+  "_note": "Uses manually-provided local cover images (0.png, 1.png), synced 1:1 with each entry's index, same convention as every other section — not the YouTube auto-thumbnail URL. thumbnailUrl is kept below only as a fallback reference, not the primary source.",
+  "totalCards": 2,
+  "releases": [
+    {
+      "index": 0,
+      "cover": "0.png",
+      "title": ".FARABI (Live on V.M.P)",
+      "embedType": "youtube",
+      "videoId": "cD181vNWUGU",
+      "embedUrl": "https://www.youtube.com/embed/cD181vNWUGU?si=3wusy04K_iOa9Ou3",
+      "thumbnailUrl": "https://img.youtube.com/vi/cD181vNWUGU/maxresdefault.jpg"
+    },
+    {
+      "index": 1,
+      "cover": "1.png",
+      "title": "Fosil & Farabi | Live DJ Set",
+      "embedType": "youtube",
+      "videoId": "Y1La73fBEgA",
+      "embedUrl": "https://www.youtube.com/embed/Y1La73fBEgA?si=y_pch87EWNgcGw82",
+      "thumbnailUrl": "https://img.youtube.com/vi/Y1La73fBEgA/maxresdefault.jpg"
+    }
+  ]
+}

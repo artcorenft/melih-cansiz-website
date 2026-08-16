@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+:root {
+  /* Layered blacks / charcoals — depth without a flat #000 everywhere */
+  --void: #050505;
+  --surface-0: #0a0a0b;
+  --surface-1: #111113;
+  --surface-2: #1a1a1d;
+  --surface-3: #242427;
+
+  /* Metallic highlight — light on brushed dark metal, not a brand hue */
+  --metal-100: #f4f4f2;
+  --metal-300: #d8dce2;
+  --metal-500: #9a9ca3;
+  --metal-700: #55565c;
+
+  /* SoundCloud accent (site-wide cool metallic tone, replacing SC default orange) */
+  --soundcloud-accent: #d8dce2;
+  --soundcloud-accent-url: %23D8DCE2;
+
+  --glass-border: rgba(216, 220, 226, 0.12);
+  --glass-fill: rgba(255, 255, 255, 0.04);
+
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+
+  --color-metal-100: var(--metal-100);
+  --color-metal-300: var(--metal-300);
+  --color-metal-500: var(--metal-500);
+  --color-metal-700: var(--metal-700);
+
+  --color-glass-border: var(--glass-border);
+  --color-glass-fill: var(--glass-fill);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --ease-fluid: var(--ease-fluid);
+  --ease-soft: var(--ease-soft);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background: var(--void);
+  color: var(--metal-100);
+}
+
+body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: var(--metal-300);
+  color: var(--void);
+}
+
+/*
+ * Shared glass surface — real frosted blur, a directional top-left light
+ * source on the border, and a thin inner highlight band near the top edge.
+ * Radius is configurable per-instance via the --glass-radius custom property.
+ */
+.glass-surface {
+  /* position is intentionally NOT set here — it must come from a Tailwind
+     utility (relative/absolute/fixed) on the consuming element, since a
+     same-specificity class-vs-class rule here would win by source order
+     and silently override `absolute` on elements that need it. */
+  border-radius: var(--glass-radius, 28px);
+  border: 1.25px solid transparent;
+  background-image: linear-gradient(
+      rgba(20, 20, 24, 0.5),
+      rgba(20, 20, 24, 0.5)
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0.28) 16%,
+      rgba(255, 255, 255, 0.14) 35%,
+      rgba(255, 255, 255, 0.04) 55%,
+      rgba(255, 255, 255, 0) 72%
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+}
+
+/*
+ * A denser fill for surfaces that must fully occlude whatever sits behind
+ * them (the deck's center square, which overlaps the near squares' labels
+ * by design) — the base .glass-surface fill is deliberately translucent,
+ * which let those labels bleed through. Keeps the same border/highlight/
+ * blur treatment, just with an opaque-reading backing.
+ */
+.glass-surface--opaque {
+  background-image: linear-gradient(rgba(8, 8, 10, 0.94), rgba(8, 8, 10, 0.94)),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0.14) 35%,
+      rgba(255, 255, 255, 0) 72%
+    );
+}
+
+.glass-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.1) 14%,
+    rgba(255, 255, 255, 0.04) 26%,
+    rgba(255, 255, 255, 0.015) 34%,
+    rgba(255, 255, 255, 0) 42%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/*
+ * Subtle grain to dither large, low-contrast gradients (the homepage
+ * panels especially) — the standard fix for visible gradient banding,
+ * which pure additional color stops can reduce but not fully eliminate.
+ */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/*
+ * Homepage panels — flat, solid, near-black. No animation, no frame, no
+ * bevel: just a very subtle corner-sourced gradient (a faint hint of light
+ * just outside the panel's outer corner, fading quickly into solid black)
+ * plus the existing liquid hover-grow. Direction is set per-side by the
+ * consumer via `--corner-x`.
+ */
+.home-panel-surface {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    85% 70% at var(--corner-x, 0%) 0%,
+    rgba(64, 66, 72, 0.55) 0%,
+    rgba(30, 31, 34, 0.25) 30%,
+    rgba(5, 5, 5, 0) 60%
+  );
+}
+
+/* Thin, unobtrusive scrollbar consistent with the metallic system */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--metal-700) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--metal-700);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}

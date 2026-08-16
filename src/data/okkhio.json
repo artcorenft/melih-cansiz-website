@@ -1,0 +1,15 @@
+{
+  "persona": "OKKHIO",
+  "coverFolder": "okkhio_cover",
+  "totalCards": 6,
+  "totalSongs": 6,
+  "_warning": "okkhio_cover folder files are named 1.png-6.png (1-indexed), but this list uses 0-indexed release numbering to match the Farabi convention. The 'cover' field below already accounts for that +1 offset — do not assume index N maps to (N).png, it maps to (N+1).png for this persona only.",
+  "releases": [
+    { "index": 0, "cover": "1.png", "title": "RAW PAP", "source": "spotify", "type": "single", "tracks": ["RAW PAP"], "embedUrl": "https://open.spotify.com/embed/album/13v00CXEDoDpGNQxhAohwH?utm_source=generator&theme=0&si=f2553c8de7c34707" },
+    { "index": 1, "cover": "2.png", "title": "Amaari (OKKHIO Rx)", "source": "spotify", "type": "single", "tracks": ["Amaari (OKKHIO Rx)"], "credit": "Angie, OKKHIO", "embedUrl": "https://open.spotify.com/embed/album/7CFxL8zATVtiMnS2EG1EGX?utm_source=generator&theme=0&si=37e6f32276c346c5" },
+    { "index": 2, "cover": "3.png", "title": "Umursamam", "source": "spotify", "type": "single", "tracks": ["Umursamam"], "credit": "Rinxlaya, OKKHIO", "embedUrl": "https://open.spotify.com/embed/album/6gOKJOwRvbNwZUw1yyWtvs?utm_source=generator&theme=0&si=0b336444659448e0" },
+    { "index": 3, "cover": "4.png", "title": "F.OFF", "source": "soundcloud", "type": "single", "tracks": ["F.OFF"], "embedUrl": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2071207736&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true", "permalink": "https://soundcloud.com/art-okkhio/foff" },
+    { "index": 4, "cover": "5.png", "title": "Amen Gum (FREE DL)", "source": "soundcloud", "type": "single", "tracks": ["Amen Gum (FREE DL)"], "embedUrl": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2040025204&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true", "permalink": "https://soundcloud.com/art-okkhio/amen-gum-free-dl" },
+    { "index": 5, "cover": "6.png", "title": "Pis.wav (FREE DL)", "source": "soundcloud", "type": "single", "tracks": ["Pis.wav (FREE DL)"], "embedUrl": "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A1904428322&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true", "permalink": "https://soundcloud.com/art-okkhio/piswav-free-dl" }
+  ]
+}

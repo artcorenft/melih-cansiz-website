@@ -1,0 +1,32 @@
+{
+  "section": "Mix & Mastering",
+  "coverFolder": "mix_master_cover",
+  "totalCards": 24,
+  "_note": "All 24 entries are Spotify embeds (either /track/ or /album/ depending on embedType) — single unified embed language, no SoundCloud here. Indices 19-23 intentionally reuse the same cover artwork (confirmed acceptable by the project owner, not an error) and are placed at the end of the order for that reason.",
+  "releases": [
+    { "index": 0, "cover": "0.png", "title": "Lacuna", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/3KoDr7rQ2a1z0NBfctJ8K2?utm_source=generator&si=bee9a8cfbc2848a1" },
+    { "index": 1, "cover": "1.png", "title": "Delusional Depression", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/1UffobxJbP8WjVLCNKR98j?utm_source=generator&si=e24f66e6406e4178" },
+    { "index": 2, "cover": "2.png", "title": "Tempest", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/6DDEZ1hpnzQPaU5gHP7tuy?utm_source=generator&si=56a228b61d3b4bd6" },
+    { "index": 3, "cover": "3.png", "title": "D.O.A - Gecenin İçinden", "embedType": "album", "embedUrl": "https://open.spotify.com/embed/album/242yeI9mEdXbn1PiB4bpHp?utm_source=generator&si=0f6d73a32b55499f" },
+    { "index": 4, "cover": "4.png", "title": "Machina", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/0cJjQv5fYo6lHNq27dn4WM?utm_source=generator&si=d8612c5047b24eb9" },
+    { "index": 5, "cover": "5.png", "title": "Deus Ex Machina", "embedType": "album", "embedUrl": "https://open.spotify.com/embed/album/7HiCgMooHbALtLHp7DPC8K?utm_source=generator&si=d590489efc1345cf" },
+    { "index": 6, "cover": "6.png", "title": "Wasterland of Heart X Bitter Cream", "embedType": "album", "embedUrl": "https://open.spotify.com/embed/album/0fHcLUNYBfJFQku9u5S3un?utm_source=generator&si=34e9792fd9e24d97" },
+    { "index": 7, "cover": "7.png", "title": "Hype", "embedType": "album", "embedUrl": "https://open.spotify.com/embed/album/6U8DvUQbUc2fZjCPgYXPK8?utm_source=generator&si=267d8fc9a83648ca" },
+    { "index": 8, "cover": "8.png", "title": "El Street", "embedType": "album", "embedUrl": "https://open.spotify.com/embed/album/6Vk3ARfZvyuVbWXvWIvrXc?utm_source=generator&si=e7034dc0c5bc4e05" },
+    { "index": 9, "cover": "9.png", "title": "ACID SEA", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/5s8VXwCe7rTPOVgCNQhfbd?utm_source=generator&si=c1917054596d48cf" },
+    { "index": 10, "cover": "10.png", "title": "HOLLUP!", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/0YIkoRGwQ9OmAgqXssKTTm?utm_source=generator&si=bcd07c18ddb443d1" },
+    { "index": 11, "cover": "11.png", "title": "DROP!!", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/0ys8eLAHNxhngCSMxKICgA?utm_source=generator&si=1fe206276b374b43" },
+    { "index": 12, "cover": "12.png", "title": "PILLIE COOPER", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/4XuwBTSUUQ3nUe5VR5S9rJ?utm_source=generator&si=1b7284fc11db49af" },
+    { "index": 13, "cover": "13.png", "title": "PEDRO MISSIONS", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/2f47iUxxKwk2InXTtNWXnY?utm_source=generator&si=84c31e25b6734e3a" },
+    { "index": 14, "cover": "14.png", "title": "DELUDED", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/1fS67m6B13SNEVQ1mFOqH9?utm_source=generator&si=816e28f4e3644552" },
+    { "index": 15, "cover": "15.png", "title": "SLICKBACK", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/0KVNTIYq3uZDsajQUt7c4G?utm_source=generator&si=4723522ea047468e" },
+    { "index": 16, "cover": "16.png", "title": "ACCEPT NO CHAINS", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/7MosIsmIk1IcDz7rHlbGvZ?utm_source=generator&si=8b844cbdbeef47fd" },
+    { "index": 17, "cover": "17.png", "title": "Afterglow", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/7tSHCMEAgfuxPnL4NGcAj7?utm_source=generator&si=11899ffe23ad436e" },
+    { "index": 18, "cover": "18.png", "title": "SAHİL MEMLEKETİ", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/7FEYTvFYGvbtX33fCEOKw8?utm_source=generator&si=975cc1b38df0457f" },
+    { "index": 19, "cover": "19.png", "title": "ÖLEYAZDIM", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/1d2v0txIbE0PWtiGoGINnD?utm_source=generator&si=e228c94d8aef4518" },
+    { "index": 20, "cover": "20.png", "title": "ESKİMO", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/6M7omzlOVAj9uqgtmM9o1K?utm_source=generator&si=3a2f0de003174884" },
+    { "index": 21, "cover": "21.png", "title": "AĞLASIN", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/747kOiYIgI3VCZSDaUUCim?utm_source=generator&si=faa27afa99ea4f94" },
+    { "index": 22, "cover": "22.png", "title": "GRİLİĞİNE KONTRAST", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/4HkjkD4TE3j8DUDr2PZDdX?utm_source=generator&si=ab5940d3548e4c9a" },
+    { "index": 23, "cover": "23.png", "title": "06 ANKARA", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/5GwoPKF2AQhfCLYtwWpkzg?utm_source=generator&si=30a902841fc14a71" }
+  ]
+}

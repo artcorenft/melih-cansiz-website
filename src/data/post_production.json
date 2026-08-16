@@ -1,0 +1,12 @@
+{
+  "section": "Post Production",
+  "_note": "Mixed embed types in this section — 4 LinkedIn post embeds and 1 YouTube video embed, distinguished by 'embedType'. LinkedIn's embed is a fixed-size widget (504x399, compact mode), structurally different from both the Spotify and YouTube embeds used elsewhere — will need its own sizing/framing treatment when the build prompt is written.",
+  "totalCards": 5,
+  "releases": [
+    { "index": 0, "title": "Hyundai UK | INSTEROID", "embedType": "linkedin", "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7315377153557127170?compact=1", "embedWidth": 504, "embedHeight": 399 },
+    { "index": 1, "title": "NFT/crypto", "embedType": "linkedin", "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7314693513869189121?compact=1", "embedWidth": 504, "embedHeight": 399 },
+    { "index": 2, "title": "SLICKBACK", "embedType": "youtube", "videoId": "4KRRs7-WSJc", "embedUrl": "https://www.youtube.com/embed/4KRRs7-WSJc?si=A_I6cEQOfMAWXA-J" },
+    { "index": 3, "title": "GameAudio", "embedType": "linkedin", "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7314689039033417728?compact=1", "embedWidth": 504, "embedHeight": 399 },
+    { "index": 4, "title": "Piagmo", "embedType": "linkedin", "embedUrl": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7314686829016813568?compact=1", "embedWidth": 504, "embedHeight": 399 }
+  ]
+}
