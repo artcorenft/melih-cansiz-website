@@ -11,6 +11,19 @@ import {
   type PersonaSlug,
 } from "@/lib/releases";
 
+// More items -> smaller type, via container-query height so this tracks
+// the square's actual box rather than the viewport. Dividing straight by
+// count works for a page whose count hasn't changed, but Mix & Mastering
+// shrank 24->18 (SYSTEM_UPDATE_PROMPT_20.md Section 3) — dividing by the
+// new count alone would jump its text ~33% larger, when the freed-up space
+// only calls for a deliberate, small ~1-2% bump. This divisor overrides
+// just that one page; every other section (including the new 10-entry
+// Collaboration) still divides by its own live release count, which
+// already lands it between the short- and long-list scales on its own.
+const FONT_DIVISOR_OVERRIDE: Partial<Record<PersonaSlug, number>> = {
+  "mix-mastering": 23.6, // 58/23.6 ≈ 2.458cqh vs the old 58/24 ≈ 2.417cqh (+1.7%)
+};
+
 /**
  * Lives entirely inside the deck's center square for Farabi/OKKHIO: the
  * full release list, fitted with no scrolling, plus the black-idle /
@@ -22,9 +35,8 @@ export function PersonaSectionContent({ persona }: { persona: PersonaSlug }) {
   const [hoveredPos, setHoveredPos] = useState<number | null>(null);
   const hovered = hoveredPos !== null ? releases[hoveredPos] : null;
 
-  // More items -> smaller type, via container-query height so this tracks
-  // the square's actual box rather than the viewport.
-  const fontSizeExpr = `clamp(8px, calc(58cqh / ${releases.length}), 28px)`;
+  const divisor = FONT_DIVISOR_OVERRIDE[persona] ?? releases.length;
+  const fontSizeExpr = `clamp(8px, calc(58cqh / ${divisor}), 28px)`;
 
   return (
     <div className="relative h-full w-full overflow-hidden">

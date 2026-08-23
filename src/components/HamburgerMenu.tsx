@@ -6,12 +6,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { menuTransition } from "@/lib/motion";
 
 const MENU_ITEMS = [
+  { label: "Bio", href: "/?screen=bio" },
+  { label: "Gallery", href: "/?screen=gallery" },
   { label: "Farabi", href: "/farabi" },
   { label: "OKKHIO", href: "/okkhio" },
   { label: "Collaboration", href: "/collaboration" },
   { label: "Mix & Mastering", href: "/mix-mastering" },
   { label: "Post Production", href: "/post-production" },
   { label: "DJ Performance", href: "/dj-performance" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export function HamburgerMenu() {

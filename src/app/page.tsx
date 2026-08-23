@@ -1,5 +1,10 @@
-import { HomeSplit } from "@/components/HomeSplit";
+import { Suspense } from "react";
+import { WorldHome } from "@/components/world/WorldHome";
 
 export default function Home() {
-  return <HomeSplit />;
+  return (
+    <Suspense fallback={null}>
+      <WorldHome />
+    </Suspense>
+  );
 }

@@ -97,7 +97,7 @@ export function PlayerView({
   return (
     <PageFade>
       <div
-        className="relative min-h-dvh bg-void pb-24"
+        className="relative min-h-dvh pb-24"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >

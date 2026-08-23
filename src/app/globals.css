@@ -54,7 +54,12 @@
 
 html,
 body {
-  background: var(--void);
+  /* No background-color here on purpose: if html/body has one, the browser
+     elevates it to the page's "canvas" background — a painting stage that
+     sits beneath literally everything, including negative-z-index fixed
+     elements, regardless of DOM order. That silently blocked the fixed
+     .site-background photo below. The void fallback now lives on
+     .site-background itself instead. */
   color: var(--metal-100);
 }
 
@@ -66,6 +71,43 @@ body {
 ::selection {
   background: var(--metal-300);
   color: var(--void);
+}
+
+/* The world/home page hides the OS cursor everywhere in favor of the
+   custom-tracked hand icon — applied as a wildcard so no interactive
+   element (buttons, links) can locally override it back to a native
+   pointer cursor. */
+.world-page,
+.world-page * {
+  cursor: none !important;
+}
+
+@keyframes intro-grid-drift {
+  to {
+    background-position: 120px 120px;
+  }
+}
+.intro-grid-drift > div {
+  animation: intro-grid-drift 14s linear infinite;
+}
+
+/*
+ * Global background photo — fixed behind every page, replacing the flat
+ * void canvas. Scaled 8% past a plain `cover` fit as a safety margin so no
+ * edge gap can appear on any viewport size/aspect ratio; slight over-crop
+ * is fine, any visible gap is not. Does not scroll with page content.
+ */
+.site-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--void);
+  background-image: url("/bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.08);
+  pointer-events: none;
 }
 
 /*

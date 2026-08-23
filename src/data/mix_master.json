@@ -1,8 +1,8 @@
 {
   "section": "Mix & Mastering",
   "coverFolder": "mix_master_cover",
-  "totalCards": 24,
-  "_note": "All 24 entries are Spotify embeds (either /track/ or /album/ depending on embedType) — single unified embed language, no SoundCloud here. Indices 19-23 intentionally reuse the same cover artwork (confirmed acceptable by the project owner, not an error) and are placed at the end of the order for that reason.",
+  "totalCards": 18,
+  "_note": "Reduced from 24 to 18 entries — the final 6 (formerly indices 18-23) were moved to Collaboration. Indices 0-17 below are unchanged from before; nothing else about this data changed.",
   "releases": [
     { "index": 0, "cover": "0.png", "title": "Lacuna", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/3KoDr7rQ2a1z0NBfctJ8K2?utm_source=generator&si=bee9a8cfbc2848a1" },
     { "index": 1, "cover": "1.png", "title": "Delusional Depression", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/1UffobxJbP8WjVLCNKR98j?utm_source=generator&si=e24f66e6406e4178" },
@@ -21,12 +21,6 @@
     { "index": 14, "cover": "14.png", "title": "DELUDED", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/1fS67m6B13SNEVQ1mFOqH9?utm_source=generator&si=816e28f4e3644552" },
     { "index": 15, "cover": "15.png", "title": "SLICKBACK", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/0KVNTIYq3uZDsajQUt7c4G?utm_source=generator&si=4723522ea047468e" },
     { "index": 16, "cover": "16.png", "title": "ACCEPT NO CHAINS", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/7MosIsmIk1IcDz7rHlbGvZ?utm_source=generator&si=8b844cbdbeef47fd" },
-    { "index": 17, "cover": "17.png", "title": "Afterglow", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/7tSHCMEAgfuxPnL4NGcAj7?utm_source=generator&si=11899ffe23ad436e" },
-    { "index": 18, "cover": "18.png", "title": "SAHİL MEMLEKETİ", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/7FEYTvFYGvbtX33fCEOKw8?utm_source=generator&si=975cc1b38df0457f" },
-    { "index": 19, "cover": "19.png", "title": "ÖLEYAZDIM", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/1d2v0txIbE0PWtiGoGINnD?utm_source=generator&si=e228c94d8aef4518" },
-    { "index": 20, "cover": "20.png", "title": "ESKİMO", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/6M7omzlOVAj9uqgtmM9o1K?utm_source=generator&si=3a2f0de003174884" },
-    { "index": 21, "cover": "21.png", "title": "AĞLASIN", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/747kOiYIgI3VCZSDaUUCim?utm_source=generator&si=faa27afa99ea4f94" },
-    { "index": 22, "cover": "22.png", "title": "GRİLİĞİNE KONTRAST", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/4HkjkD4TE3j8DUDr2PZDdX?utm_source=generator&si=ab5940d3548e4c9a" },
-    { "index": 23, "cover": "23.png", "title": "06 ANKARA", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/5GwoPKF2AQhfCLYtwWpkzg?utm_source=generator&si=30a902841fc14a71" }
+    { "index": 17, "cover": "17.png", "title": "Afterglow", "embedType": "track", "embedUrl": "https://open.spotify.com/embed/track/7tSHCMEAgfuxPnL4NGcAj7?utm_source=generator&si=11899ffe23ad436e" }
   ]
 }

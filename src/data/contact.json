@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "name": "Melih Cansız",
+      "links": [
+        { "platform": "Email", "url": "mailto:cansizmelih@outlook.com" },
+        { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/melih-cans%C4%B1z-9b5998248/" }
+      ]
+    },
+    {
+      "name": "Farabi",
+      "links": [
+        { "platform": "Instagram", "url": "https://www.instagram.com/ferfarabisi/" },
+        { "platform": "SoundCloud", "url": "https://soundcloud.com/m-farabi" },
+        { "platform": "Spotify", "url": "https://open.spotify.com/intl-tr/artist/0xcUIJPEoKvAxDknxxsHSM" },
+        { "platform": "YouTube", "url": "https://www.youtube.com/channel/UCLhCJs7zNmRUkO0rj2YtkJQ" },
+        { "platform": "Bandcamp", "url": "https://noktafarabi.bandcamp.com/album/flat-period-ep" }
+      ]
+    },
+    {
+      "name": "OKKHIO",
+      "links": [
+        { "platform": "Instagram", "url": "https://www.instagram.com/okkhioform/" },
+        { "platform": "SoundCloud", "url": "https://soundcloud.com/art-okkhio" },
+        { "platform": "Spotify", "url": "https://open.spotify.com/intl-tr/artist/5fBcqbvcGJxsBSQevlql8C" }
+      ]
+    }
+  ]
+}

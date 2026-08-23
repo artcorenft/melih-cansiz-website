@@ -35,7 +35,7 @@ export function SectionDeckView({ initialSlug }: { initialSlug: SectionSlug }) {
 
   return (
     <PageFade>
-      <div className="relative flex h-dvh w-dvw flex-col items-center justify-center overflow-hidden bg-void">
+      <div className="relative flex h-dvh w-dvw flex-col items-center justify-center overflow-hidden">
         <HamburgerMenu />
         <div className="pointer-events-none fixed top-7 right-6 z-40 select-none font-mono text-xs tracking-[0.3em] text-metal-700">
           {SECTION_LABEL[activeSlug].toUpperCase()}
