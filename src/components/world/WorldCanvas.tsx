@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   TILE_WIDTH,
@@ -11,6 +11,7 @@ import {
 } from "@/lib/world";
 import { WireframeGrid } from "@/components/world/WireframeGrid";
 import { PhotoTile } from "@/components/world/PhotoTile";
+import { DirectionPad } from "@/components/world/DirectionPad";
 
 const TILE_COPIES = [-1, 0, 1];
 const DRAG_CLICK_THRESHOLD = 6;
@@ -100,12 +101,35 @@ export function WorldCanvas({
     containerRef.current?.releasePointerCapture(event.pointerId);
   }
 
+  // Two-finger trackpad scroll pans the canvas — additive, and entirely
+  // independent of the drag/click systems above (touches only panX/panY
+  // directly, never `drag.current`). Deltas are applied the same way a
+  // normal scrollable page would use them (content moves opposite the
+  // swipe direction), matching how every other pannable-canvas app
+  // (Figma, Google Maps, etc.) already treats trackpad panning — not the
+  // "grab and drag" convention middle-click-drag uses, which is a
+  // different, equally valid gesture mental model.
+  function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
+    event.preventDefault();
+    panX.set(panX.get() - event.deltaX);
+    panY.set(panY.get() - event.deltaY);
+  }
+
+  // The DirectionPad fallback control only ever calls this — it has no
+  // access to and no knowledge of `drag.current` or anything else here.
+  function handleDPadPan(dx: number, dy: number) {
+    panX.set(panX.get() + dx);
+    panY.set(panY.get() + dy);
+  }
+
   return (
+    <Fragment>
     <div
       ref={containerRef}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onWheel={handleWheel}
       className="absolute inset-0 select-none overflow-hidden bg-void"
       style={{ perspective: 1600, touchAction: "none" }}
     >
@@ -192,5 +216,12 @@ export function WorldCanvas({
         </motion.div>
       </motion.div>
     </div>
+    {/* Rendered outside the perspective-having container above (not
+        nested inside it) — CSS `perspective` establishes a new containing
+        block for `position: fixed` descendants, and this control must
+        stay pinned to the true viewport corner, not tilt or shift with
+        the canvas. */}
+    <DirectionPad onPan={handleDPadPan} />
+    </Fragment>
   );
 }
