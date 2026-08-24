@@ -45,6 +45,7 @@ export function WorldHome() {
     setLastScreenParam(screenParam);
     if (screenParam === "gallery") {
       setPhase("gallery");
+      setShowBio(false); // closing whatever bio view (modal or, once entered, none) triggered this
       markEntered();
     } else if (screenParam === "bio") {
       setPhase("gallery");

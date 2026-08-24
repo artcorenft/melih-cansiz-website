@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
+import { CornerNav } from "@/components/world/CornerNav";
 import { SectionDeck } from "@/components/SectionDeck";
 import { PersonaSectionContent } from "@/components/PersonaSectionContent";
 import { PageFade } from "@/components/PageFade";
-import { SECTION_LABEL, SECTION_ORDER, type SectionSlug } from "@/lib/sections";
+import { SECTION_ORDER, type SectionSlug } from "@/lib/sections";
 
 export function SectionDeckView({ initialSlug }: { initialSlug: SectionSlug }) {
   const [activeIndex, setActiveIndex] = useState(() =>
@@ -37,9 +38,7 @@ export function SectionDeckView({ initialSlug }: { initialSlug: SectionSlug }) {
     <PageFade>
       <div className="relative flex h-dvh w-dvw flex-col items-center justify-center overflow-hidden">
         <HamburgerMenu />
-        <div className="pointer-events-none fixed top-7 right-6 z-40 select-none font-mono text-xs tracking-[0.3em] text-metal-700">
-          {SECTION_LABEL[activeSlug].toUpperCase()}
-        </div>
+        <CornerNav />
         <SectionDeck
           activeIndex={activeIndex}
           onSelect={navigate}

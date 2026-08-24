@@ -48,26 +48,14 @@ export function WorldCanvas({
 
   function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
     // Left-click is reserved purely for clicking (opening a photo, hitting
-    // a button) — starting a drag on it let the browser's native
-    // text/image-selection kick in over the photos underneath. Panning is
-    // middle-mouse-button only on desktop; touch has no equivalent to a
-    // middle click, so single-finger touch-drag still pans as normal.
+    // a button) — this handler does nothing at all for it, and never has
+    // reason to: `drag.current` is exclusively the middle-click/touch pan
+    // system's own bookkeeping now (see handleItemClick below, which reads
+    // none of it). Panning is middle-mouse-button only on desktop; touch
+    // has no equivalent to a middle click, so single-finger touch-drag
+    // still pans as normal.
     const isTouch = event.pointerType === "touch";
     const isMiddleClick = event.pointerType === "mouse" && event.button === 1;
-
-    // Reset unconditionally, on every pointerdown regardless of button —
-    // left-click's own pointerdown used to fall through here untouched,
-    // which left `moved: true` from an earlier middle-click-drag (one that
-    // happened to cross the distance threshold) stuck for good, silently
-    // blocking the very next left-click's handleItemClick guard below.
-    // That stale-flag bug is what made clicks "sometimes" fail with no
-    // visible pattern (SYSTEM_UPDATE_PROMPT_22.md). Left-click can never
-    // itself become a drag anymore, so there's nothing left to distinguish
-    // for it — this reset just guarantees no other gesture's leftover
-    // state can ever reach it.
-    drag.current.active = false;
-    drag.current.moved = false;
-
     if (!isTouch && !isMiddleClick) return;
     if (isMiddleClick) event.preventDefault(); // suppress the native middle-click autoscroll icon
 
@@ -110,11 +98,6 @@ export function WorldCanvas({
   function handlePointerUp(event: React.PointerEvent<HTMLDivElement>) {
     drag.current.active = false;
     containerRef.current?.releasePointerCapture(event.pointerId);
-  }
-
-  function handleItemClick(sequenceIndex: number) {
-    if (drag.current.moved) return;
-    onFocusItem(sequenceIndex);
   }
 
   return (
@@ -172,13 +155,26 @@ export function WorldCanvas({
                   height: TILE_HEIGHT,
                 }}
               >
+                {/* Plain, unconditional click -> open. No distance/movement
+                    threshold, no read of `drag.current` (that belongs
+                    solely to the middle-click/touch pan system, entirely
+                    separate now). A native click event already tolerates
+                    ordinary human hand jitter between mousedown and
+                    mouseup; a custom "was this actually a drag" check on
+                    top of that was the real remaining bug
+                    (SYSTEM_UPDATE_PROMPT_23.md) — a real click's few
+                    pixels of natural movement could cross that threshold
+                    and get silently misclassified as a drag, even though
+                    a photo button can only ever be reached via left mouse
+                    click or a tap, neither of which can pan the canvas
+                    anymore. */}
                 {WORLD_LAYOUT.map((item) => (
                   <PhotoTile
                     key={`p-${item.photo.id}`}
                     photo={item.photo}
                     x={item.x}
                     y={item.y}
-                    onFocus={() => handleItemClick(item.sequenceIndex)}
+                    onFocus={() => onFocusItem(item.sequenceIndex)}
                   />
                 ))}
                 {WORLD_FILLERS.map((filler, i) => (
@@ -187,7 +183,7 @@ export function WorldCanvas({
                     photo={filler.photo}
                     x={filler.x}
                     y={filler.y}
-                    onFocus={() => handleItemClick(filler.sourceSequenceIndex)}
+                    onFocus={() => onFocusItem(filler.sourceSequenceIndex)}
                   />
                 ))}
               </div>

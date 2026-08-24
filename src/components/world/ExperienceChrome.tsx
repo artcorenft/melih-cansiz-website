@@ -1,9 +1,8 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useRouter } from "next/navigation";
 import { HamburgerMenu } from "@/components/HamburgerMenu";
-import { SECTION_ORDER } from "@/lib/sections";
+import { CornerNav } from "@/components/world/CornerNav";
 import { useAudio } from "@/lib/audio-context";
 
 function MuteIcon() {
@@ -31,52 +30,21 @@ function UnmuteIcon() {
 
 /**
  * Shared chrome for Gallery, Bio (reopened), and Contact — the hamburger
- * menu, the Bio/Projects/Contact corner nav, and the mute toggle. The
- * Projects deck intentionally does not use this: it has its own hamburger
- * only, no corner nav, and no audio (see lib/audio-context.tsx).
- *
- * The corner nav uses brightness alone (no color) for hierarchy: Bio is
- * dimmest, Contact brighter, Projects full white and slightly bolder as
- * the primary call to action.
+ * menu, the corner nav (see CornerNav), and the mute toggle. Each deck
+ * section's own list page (SectionDeckView) renders HamburgerMenu and
+ * CornerNav directly instead of this whole bundle, since the deck has no
+ * audio at all (see lib/audio-context.tsx) and so no mute button belongs
+ * there. Individual track/player pages within the deck get neither this
+ * nor CornerNav, matching the deck's own existing rule for the hamburger
+ * (SYSTEM_UPDATE_PROMPT_25.md).
  */
 export function ExperienceChrome() {
-  const router = useRouter();
   const { muted, toggleMute } = useAudio();
 
   return (
     <>
       <HamburgerMenu />
-
-      <div className="fixed top-7 right-6 z-40 flex items-center gap-8 font-display tracking-wide">
-        <button
-          type="button"
-          onClick={() => router.push("/?screen=gallery")}
-          className="text-base font-medium text-metal-500 transition-colors duration-200 hover:text-metal-300"
-        >
-          Gallery
-        </button>
-        <button
-          type="button"
-          onClick={() => router.push("/?screen=bio")}
-          className="text-base font-medium text-metal-500 transition-colors duration-200 hover:text-metal-300"
-        >
-          Bio
-        </button>
-        <button
-          type="button"
-          onClick={() => router.push(`/${SECTION_ORDER[0]}`)}
-          className="text-lg font-semibold text-white transition-transform duration-200 hover:scale-[1.04]"
-        >
-          Projects
-        </button>
-        <button
-          type="button"
-          onClick={() => router.push("/contact")}
-          className="text-base font-medium text-metal-100 transition-colors duration-200 hover:text-white"
-        >
-          Contact
-        </button>
-      </div>
+      <CornerNav />
 
       <button
         type="button"
