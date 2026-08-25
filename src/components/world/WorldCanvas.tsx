@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef } from "react";
+import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   TILE_WIDTH,
@@ -11,10 +11,15 @@ import {
 } from "@/lib/world";
 import { WireframeGrid } from "@/components/world/WireframeGrid";
 import { PhotoTile } from "@/components/world/PhotoTile";
-import { DirectionPad } from "@/components/world/DirectionPad";
 
 const TILE_COPIES = [-1, 0, 1];
-const DRAG_CLICK_THRESHOLD = 6;
+// More generous than the original 6px — per SYSTEM_UPDATE_PROMPT_28.md,
+// too tight a threshold is what made the earlier left-click-drag attempt
+// feel jittery: ordinary hand tremor during a deliberate click can easily
+// exceed a few pixels, and a real drag moves far more than 9px almost
+// immediately regardless, so this doesn't make photo-clicking any less
+// precise.
+const DRAG_CLICK_THRESHOLD = 9;
 const TILT_MAX_DEG = 7;
 
 export function WorldCanvas({
@@ -37,43 +42,63 @@ export function WorldCanvas({
   const tiltX = useSpring(0, { stiffness: 120, damping: 20, mass: 0.6 });
   const tiltY = useSpring(0, { stiffness: 120, damping: 20, mass: 0.6 });
 
+  // Single source of truth for "was this gesture a click or a drag",
+  // shared by every button/input that can start one (SYSTEM_UPDATE_PROMPT_
+  // 28.md's explicit requirement — two separate systems independently
+  // guessing at this is exactly what caused the earlier bugs). Left
+  // mouse, middle mouse, and touch all funnel through the same three
+  // handlers below; `pressedSequenceIndex` remembers which photo (if any)
+  // was under the pointer at the moment it went down, and `moved` is
+  // decided exactly once, on pointer-up, by comparing against
+  // DRAG_CLICK_THRESHOLD.
   const drag = useRef({
     active: false,
     pointerId: 0,
+    button: -1,
+    pointerType: "mouse" as string,
     startX: 0,
     startY: 0,
     startPanX: 0,
     startPanY: 0,
     moved: false,
+    pressedSequenceIndex: null as number | null,
   });
 
   function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
-    // Left-click is reserved purely for clicking (opening a photo, hitting
-    // a button) — this handler does nothing at all for it, and never has
-    // reason to: `drag.current` is exclusively the middle-click/touch pan
-    // system's own bookkeeping now (see handleItemClick below, which reads
-    // none of it). Panning is middle-mouse-button only on desktop; touch
-    // has no equivalent to a middle click, so single-finger touch-drag
-    // still pans as normal.
     const isTouch = event.pointerType === "touch";
+    const isLeftClick = event.pointerType === "mouse" && event.button === 0;
     const isMiddleClick = event.pointerType === "mouse" && event.button === 1;
-    if (!isTouch && !isMiddleClick) return;
-    if (isMiddleClick) event.preventDefault(); // suppress the native middle-click autoscroll icon
+    if (!isTouch && !isLeftClick && !isMiddleClick) return;
+
+    // Suppresses the browser's native text/image-selection highlight
+    // (left button) and the middle-click autoscroll icon — both are
+    // default *mousedown* behaviors, and preventing them here does not
+    // stop the pointer-up/click handling below, which this component
+    // owns entirely itself now.
+    if (isLeftClick || isMiddleClick) event.preventDefault();
+
+    const pressedButton = (event.target as HTMLElement)?.closest<HTMLElement>("[data-sequence-index]");
+    const pressedSequenceIndex = pressedButton ? Number(pressedButton.dataset.sequenceIndex) : null;
 
     drag.current = {
       active: true,
       pointerId: event.pointerId,
+      button: event.button,
+      pointerType: event.pointerType,
       startX: event.clientX,
       startY: event.clientY,
       startPanX: panX.get(),
       startPanY: panY.get(),
       moved: false,
+      pressedSequenceIndex,
     };
-    // Pointer capture is deferred until a real drag is detected (see
-    // handlePointerMove) — capturing eagerly here would retarget the
-    // synthetic "click" event on pointerup to this container instead of
-    // whatever button was actually pressed, silently breaking every
-    // photo/paragraph click.
+    // Captured immediately (not deferred) — with click-vs-drag now decided
+    // entirely by this component's own pointer-up handler rather than by
+    // whether a native "click" event happens to still reach the pressed
+    // element, there's no longer a reason to delay capture, and capturing
+    // right away means a fast flick is never at risk of losing events by
+    // slipping outside the container before the threshold check runs.
+    containerRef.current?.setPointerCapture(event.pointerId);
   }
 
   function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
@@ -90,15 +115,27 @@ export function WorldCanvas({
     const dy = event.clientY - drag.current.startY;
     if (!drag.current.moved && Math.hypot(dx, dy) > DRAG_CLICK_THRESHOLD) {
       drag.current.moved = true;
-      containerRef.current?.setPointerCapture(drag.current.pointerId);
     }
     panX.set(drag.current.startPanX + dx);
     panY.set(drag.current.startPanY + dy);
   }
 
   function handlePointerUp(event: React.PointerEvent<HTMLDivElement>) {
+    const { active, moved, pressedSequenceIndex, button, pointerType } = drag.current;
     drag.current.active = false;
     containerRef.current?.releasePointerCapture(event.pointerId);
+    if (!active) return;
+
+    // The single branch point: crossed the threshold -> it was a drag,
+    // panning already happened continuously in handlePointerMove above,
+    // nothing more to do. Didn't cross it -> it was a click/tap; open
+    // whatever photo (if any) was under the pointer when it went down.
+    // Middle-click deliberately never opens a photo, even released
+    // without moving — only left-click and touch do.
+    const isOpenEligible = pointerType === "touch" || (pointerType === "mouse" && button === 0);
+    if (!moved && isOpenEligible && pressedSequenceIndex !== null) {
+      onFocusItem(pressedSequenceIndex);
+    }
   }
 
   // Two-finger trackpad scroll pans the canvas — additive, and entirely
@@ -115,15 +152,7 @@ export function WorldCanvas({
     panY.set(panY.get() - event.deltaY);
   }
 
-  // The DirectionPad fallback control only ever calls this — it has no
-  // access to and no knowledge of `drag.current` or anything else here.
-  function handleDPadPan(dx: number, dy: number) {
-    panX.set(panX.get() + dx);
-    panY.set(panY.get() + dy);
-  }
-
   return (
-    <Fragment>
     <div
       ref={containerRef}
       onPointerDown={handlePointerDown}
@@ -179,26 +208,17 @@ export function WorldCanvas({
                   height: TILE_HEIGHT,
                 }}
               >
-                {/* Plain, unconditional click -> open. No distance/movement
-                    threshold, no read of `drag.current` (that belongs
-                    solely to the middle-click/touch pan system, entirely
-                    separate now). A native click event already tolerates
-                    ordinary human hand jitter between mousedown and
-                    mouseup; a custom "was this actually a drag" check on
-                    top of that was the real remaining bug
-                    (SYSTEM_UPDATE_PROMPT_23.md) — a real click's few
-                    pixels of natural movement could cross that threshold
-                    and get silently misclassified as a drag, even though
-                    a photo button can only ever be reached via left mouse
-                    click or a tap, neither of which can pan the canvas
-                    anymore. */}
+                {/* No onClick here — see the unified pointer handler above
+                    and PhotoTile's own doc comment. `sequenceIndex` is
+                    just an identifying data attribute; opening the photo
+                    is decided entirely by handlePointerUp. */}
                 {WORLD_LAYOUT.map((item) => (
                   <PhotoTile
                     key={`p-${item.photo.id}`}
                     photo={item.photo}
                     x={item.x}
                     y={item.y}
-                    onFocus={() => onFocusItem(item.sequenceIndex)}
+                    sequenceIndex={item.sequenceIndex}
                   />
                 ))}
                 {WORLD_FILLERS.map((filler, i) => (
@@ -207,7 +227,7 @@ export function WorldCanvas({
                     photo={filler.photo}
                     x={filler.x}
                     y={filler.y}
-                    onFocus={() => onFocusItem(filler.sourceSequenceIndex)}
+                    sequenceIndex={filler.sourceSequenceIndex}
                   />
                 ))}
               </div>
@@ -216,12 +236,5 @@ export function WorldCanvas({
         </motion.div>
       </motion.div>
     </div>
-    {/* Rendered outside the perspective-having container above (not
-        nested inside it) — CSS `perspective` establishes a new containing
-        block for `position: fixed` descendants, and this control must
-        stay pinned to the true viewport corner, not tilt or shift with
-        the canvas. */}
-    <DirectionPad onPan={handleDPadPan} />
-    </Fragment>
   );
 }

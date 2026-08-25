@@ -5,24 +5,33 @@ import { CELL_SIZE, fitPhotoToCell, type PhotoMeta } from "@/lib/world";
  * this grid renders hundreds of tile-repeated instances at once, and a
  * lightweight CSS-only hover keeps that cheap; Framer Motion per-instance
  * overhead isn't worth it at this repetition count.
+ *
+ * No onClick here (deliberately) — as of SYSTEM_UPDATE_PROMPT_28.md, left
+ * mouse button can be either a click-to-open or the start of a canvas
+ * drag, so WorldCanvas's own unified pointer handler is the single place
+ * that decides which one happened; a native click handler here would be a
+ * second, competing source of truth, exactly the class of bug this
+ * project has already been bitten by twice. `data-sequence-index` is
+ * just an identifying marker WorldCanvas reads via `closest()` — this
+ * component never calls anything itself.
  */
 export function PhotoTile({
   photo,
   x,
   y,
-  onFocus,
+  sequenceIndex,
 }: {
   photo: PhotoMeta;
   x: number;
   y: number;
-  onFocus: () => void;
+  sequenceIndex: number;
 }) {
   const { width, height } = fitPhotoToCell(photo);
 
   return (
     <button
       type="button"
-      onClick={onFocus}
+      data-sequence-index={sequenceIndex}
       className="group absolute flex select-none items-center justify-center overflow-visible"
       style={{ left: x, top: y, width: CELL_SIZE, height: CELL_SIZE }}
     >
